@@ -56,10 +56,12 @@ class CanvasScene(QGraphicsScene):
         return 0 <= x < self._config.width and 0 <= y < self._config.height
 
     def drawBackground(self, painter: QPainter, rect: QRectF):
-        painter.fillRect(rect, self._bg_color)
+        painter.fillRect(rect, QColor(80, 80, 80))
 
         ps = self._pixel_size
         cfg = self._config
+        canvas_rect = QRectF(0, 0, cfg.width * ps, cfg.height * ps)
+        painter.fillRect(canvas_rect, self._bg_color)
 
         for y in range(cfg.height):
             color_str = cfg.color_for_row(y)
